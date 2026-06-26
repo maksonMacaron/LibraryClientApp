@@ -133,7 +133,7 @@
         </Border>
 
         <Grid Grid.Column="1"
-              Margin="30">
+      Margin="30">
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -141,198 +141,237 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
+            <!-- Заголовок и поиск -->
             <Grid Grid.Row="0"
-                  Margin="0,0,0,25">
+          Margin="0,0,0,22">
 
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="330"/>
+                    <ColumnDefinition Width="360"/>
                 </Grid.ColumnDefinitions>
 
                 <StackPanel>
-                    <TextBlock Text="Главная"
-                               FontSize="30"
-                               FontWeight="SemiBold"
-                               Foreground="#243B53"/>
+                    <TextBlock Text="Каталог книг"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Foreground="#243B53"/>
 
-                    <TextBlock Text="Общая информация о работе библиотеки"
-                               Margin="0,6,0,0"
-                               FontSize="14"
-                               Foreground="#627D98"/>
+                    <TextBlock Text="Добавление, поиск и удаление книг"
+                       Margin="0,6,0,0"
+                       FontSize="14"
+                       Foreground="#627D98"/>
                 </StackPanel>
 
-                <TextBox Grid.Column="1"
-                         Height="42"
-                         VerticalContentAlignment="Center"
-                         Padding="12,0"
-                         Margin="0"
-                         Text="Поиск книги или читателя..."
-                         Foreground="#829AB1"/>
+                <Grid Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="95"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="tbSearch"
+                     Grid.Column="0"
+                     Height="42"
+                     Margin="0,0,8,0"
+                     Padding="10,0"
+                     VerticalContentAlignment="Center"/>
+
+                    <Button x:Name="bSearch"
+                    Grid.Column="1"
+                    Content="Найти"
+                    Height="42"
+                    Background="#2F80ED"
+                    Foreground="White"
+                    Click="bSearch_Click"/>
+                </Grid>
             </Grid>
 
-            <UniformGrid Grid.Row="1"
-                         Columns="4"
-                         Margin="0,0,0,25">
+            <!-- Форма добавления -->
+            <Border Grid.Row="1"
+            Background="White"
+            CornerRadius="8"
+            Padding="20"
+            Margin="0,0,0,22">
 
-                <Border Background="White"
-                        CornerRadius="8"
-                        Padding="20"
-                        Margin="0,0,12,0">
-                    <StackPanel>
-                        <TextBlock Text="Книг в фонде"
-                                   Foreground="#627D98"
-                                   FontSize="13"/>
-                        <TextBlock Text="12 480"
-                                   Margin="0,10,0,0"
-                                   FontSize="26"
-                                   FontWeight="SemiBold"
-                                   Foreground="#243B53"/>
-                    </StackPanel>
-                </Border>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                <Border Background="White"
-                        CornerRadius="8"
-                        Padding="20"
-                        Margin="4,0,8,0">
-                    <StackPanel>
-                        <TextBlock Text="Зарегистрировано читателей"
-                                   Foreground="#627D98"
-                                   FontSize="13"/>
-                        <TextBlock Text="2 315"
-                                   Margin="0,10,0,0"
-                                   FontSize="26"
-                                   FontWeight="SemiBold"
-                                   Foreground="#243B53"/>
-                    </StackPanel>
-                </Border>
+                    <TextBlock Text="Добавление книги"
+                       FontSize="19"
+                       FontWeight="SemiBold"
+                       Foreground="#243B53"
+                       Margin="0,0,0,16"/>
 
-                <Border Background="White"
-                        CornerRadius="8"
-                        Padding="20"
-                        Margin="8,0,4,0">
-                    <StackPanel>
-                        <TextBlock Text="Активных выдач"
-                                   Foreground="#627D98"
-                                   FontSize="13"/>
-                        <TextBlock Text="186"
-                                   Margin="0,10,0,0"
-                                   FontSize="26"
-                                   FontWeight="SemiBold"
-                                   Foreground="#243B53"/>
-                    </StackPanel>
-                </Border>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1.3*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.3*"/>
+                            <ColumnDefinition Width="1.3*"/>
+                        </Grid.ColumnDefinitions>
 
-                <Border Background="White"
-                        CornerRadius="8"
-                        Padding="20"
-                        Margin="12,0,0,0">
-                    <StackPanel>
-                        <TextBlock Text="Просроченных книг"
-                                   Foreground="#627D98"
-                                   FontSize="13"/>
-                        <TextBlock Text="17"
-                                   Margin="0,10,0,0"
-                                   FontSize="26"
-                                   FontWeight="SemiBold"
-                                   Foreground="#D64545"/>
-                    </StackPanel>
-                </Border>
-            </UniformGrid>
+                        <StackPanel Grid.Column="0"
+                            Margin="0,0,10,0">
+                            <TextBlock Text="Название"/>
+                            <TextBox x:Name="tbBookTitle"
+                             Height="38"
+                             Margin="0,5,0,0"/>
+                        </StackPanel>
 
-            <Grid Grid.Row="2">
+                        <StackPanel Grid.Column="1"
+                            Margin="0,0,10,0">
+                            <TextBlock Text="Автор"/>
+                            <TextBox x:Name="tbBookAuthor"
+                             Height="38"
+                             Margin="0,5,0,0"/>
+                        </StackPanel>
 
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="2"
+                            Margin="0,0,10,0">
+                            <TextBlock Text="ISBN"/>
+                            <TextBox x:Name="tbBookIsbn"
+                             Height="38"
+                             Margin="0,5,0,0"/>
+                        </StackPanel>
 
-                <Border Grid.Column="0"
-                        Background="White"
-                        CornerRadius="8"
-                        Padding="22"
-                        Margin="0,0,15,0">
+                        <StackPanel Grid.Column="3"
+                            Margin="0,0,10,0">
+                            <TextBlock Text="Год"/>
+                            <TextBox x:Name="tbPublicationYear"
+                             Height="38"
+                             Margin="0,5,0,0"/>
+                        </StackPanel>
 
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Column="4"
+                            Margin="0,0,10,0">
+                            <TextBlock Text="Инвентарный №"/>
+                            <TextBox x:Name="tbInventoryNumber"
+                             Height="38"
+                             Margin="0,5,0,0"/>
+                        </StackPanel>
 
-                        <TextBlock Text="Последние операции выдачи"
-                                   FontSize="19"
-                                   FontWeight="SemiBold"
-                                   Foreground="#243B53"
-                                   Margin="0,0,0,18"/>
-
-                        <DataGrid Grid.Row="1"
-                                  AutoGenerateColumns="False"
-                                  CanUserAddRows="False"
-                                  IsReadOnly="True"
-                                  HeadersVisibility="Column"
-                                  GridLinesVisibility="Horizontal"
-                                  BorderThickness="0"
-                                  RowHeight="42">
-
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="Читатель"
-                                                    Width="*"/>
-
-                                <DataGridTextColumn Header="Книга"
-                                                    Width="*"/>
-
-                                <DataGridTextColumn Header="Дата выдачи"
-                                                    Width="120"/>
-
-                                <DataGridTextColumn Header="Вернуть до"
-                                                    Width="120"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
+                        <StackPanel Grid.Column="5">
+                            <TextBlock Text="Статус"/>
+                            <ComboBox x:Name="cbBookStatus"
+                              Height="38"
+                              Margin="0,5,0,0"/>
+                        </StackPanel>
                     </Grid>
-                </Border>
 
-                <Border Grid.Column="1"
-                        Background="White"
-                        CornerRadius="8"
-                        Padding="22">
+                    <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="0,18,0,0">
 
-                    <StackPanel>
-                        <TextBlock Text="Быстрые действия"
-                                   FontSize="19"
-                                   FontWeight="SemiBold"
-                                   Foreground="#243B53"
-                                   Margin="0,0,0,20"/>
+                        <Button x:Name="bClear"
+                        Content="Очистить"
+                        Width="110"
+                        Height="40"
+                        Margin="0,0,10,0"
+                        Background="#829AB1"
+                        Foreground="White"
+                        Click="bClear_Click"/>
 
-                        <Button Content="Оформить выдачу"
-                                Height="47"
-                                Margin="0,0,0,12"
-                                Background="#2F80ED"
-                                Foreground="White"/>
-
-                        <Button Content="Оформить возврат"
-                                Height="47"
-                                Margin="0,0,0,12"
-                                Background="#27AE60"
-                                Foreground="White"/>
-
-                        <Button Content="Зарегистрировать читателя"
-                                Height="47"
-                                Margin="0,0,0,12"
-                                Background="#7B61FF"
-                                Foreground="White"/>
-
-                        <Button Content="Добавить книгу"
-                                Height="47"
-                                Margin="0,0,0,12"
-                                Background="#F2994A"
-                                Foreground="White"/>
-
-                        <Button Content="Просмотреть штрафы"
-                                Height="47"
-                                Background="#EB5757"
-                                Foreground="White"/>
+                        <Button x:Name="bAddBook"
+                        Content="Добавить"
+                        Width="120"
+                        Height="40"
+                        Background="#27AE60"
+                        Foreground="White"
+                        Click="bAddBook_Click"/>
                     </StackPanel>
-                </Border>
-            </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Таблица -->
+            <Border Grid.Row="2"
+            Background="White"
+            CornerRadius="8"
+            Padding="20">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Список книг"
+                       FontSize="19"
+                       FontWeight="SemiBold"
+                       Foreground="#243B53"
+                       Margin="0,0,0,16"/>
+
+                    <DataGrid x:Name="dgBooks"
+                      Grid.Row="1"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      SelectionMode="Single"
+                      GridLinesVisibility="Horizontal"
+                      RowHeight="40"
+                      BorderThickness="0">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                        Binding="{Binding Id}"
+                                        Width="55"/>
+
+                            <DataGridTextColumn Header="Название"
+                                        Binding="{Binding Title}"
+                                        Width="2*"/>
+
+                            <DataGridTextColumn Header="Автор"
+                                        Binding="{Binding Author}"
+                                        Width="1.5*"/>
+
+                            <DataGridTextColumn Header="ISBN"
+                                        Binding="{Binding Isbn}"
+                                        Width="130"/>
+
+                            <DataGridTextColumn Header="Год"
+                                        Binding="{Binding PublicationYear}"
+                                        Width="70"/>
+
+                            <DataGridTextColumn Header="Инвентарный №"
+                                        Binding="{Binding InventoryNumber}"
+                                        Width="130"/>
+
+                            <DataGridTextColumn Header="Статус"
+                                        Binding="{Binding Status}"
+                                        Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="0,16,0,0">
+
+                        <Button x:Name="bShowAll"
+                        Content="Показать все"
+                        Width="120"
+                        Height="40"
+                        Margin="0,0,10,0"
+                        Background="#2F80ED"
+                        Foreground="White"
+                        Click="bShowAll_Click"/>
+
+                        <Button x:Name="bDeleteBook"
+                        Content="Удалить"
+                        Width="110"
+                        Height="40"
+                        Background="#D64545"
+                        Foreground="White"
+                        Click="bDeleteBook_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
         </Grid>
     </Grid>
 </Window>
