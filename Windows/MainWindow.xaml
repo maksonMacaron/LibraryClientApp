@@ -110,12 +110,14 @@
                         Padding="20">
 
                     <StackPanel>
-                        <TextBlock Text="Библиотекарь"
+                        <TextBlock x:Name="CurrentRoleTextBlock"
+                                   Text="Библиотекарь"
                                    Foreground="White"
                                    FontWeight="SemiBold"
                                    FontSize="14"/>
 
-                        <TextBlock Text="Иванова Анна Сергеевна"
+                        <TextBlock x:Name="CurrentUserTextBlock"
+                                   Text="Пользователь"
                                    Margin="0,5,0,12"
                                    Foreground="#BCCCDC"
                                    FontSize="12"/>

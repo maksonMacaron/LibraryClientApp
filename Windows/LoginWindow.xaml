@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Авторизация"
         Width="950"
-        Height="600"
+        Height="620"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         Background="#F4F6F9">
@@ -14,10 +14,11 @@
             <ColumnDefinition Width="0.9*"/>
         </Grid.ColumnDefinitions>
 
+        <!-- Информационная часть -->
         <Border Grid.Column="0"
                 Background="#243B53">
 
-            <Grid Margin="55">
+            <Grid Margin="55,55,10,55">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
@@ -28,7 +29,7 @@
                     <Border Width="90"
                             Height="90"
                             HorizontalAlignment="Left"
-                            Background="#FFFFFF"
+                            Background="White"
                             CornerRadius="45"
                             Margin="0,0,0,30">
 
@@ -38,7 +39,7 @@
                                    VerticalAlignment="Center"/>
                     </Border>
 
-                    <TextBlock Text="Библиотека им. Пушкина"
+                    <TextBlock Text="Библиотечная им. Пушкина"
                                Foreground="White"
                                FontSize="34"
                                FontWeight="SemiBold"
@@ -51,61 +52,112 @@
                                FontSize="16"
                                TextWrapping="Wrap"
                                LineHeight="25"
-                               Text="Учёт библиотечного фонда, читателей, выдачи и возврата книг, бронирований и штрафов."/>
+                               Text="Учёт книг, читателей, операций выдачи и возврата, бронирований и штрафов."/>
                 </StackPanel>
 
                 <TextBlock Grid.Row="1"
                            Foreground="#9FB3C8"
                            FontSize="13"
-                           Text="Клиентское приложение by Voloshin"/>
+                           Text="Клиентское приложение библиотекаря"/>
             </Grid>
         </Border>
 
+        <!-- Авторизация и регистрация -->
         <Grid Grid.Column="1"
-              Margin="70">
+              Margin="55,35">
 
             <StackPanel VerticalAlignment="Center">
 
-                <TextBlock Text="Вход в систему"
+                <TextBlock x:Name="TitleTextBlock"
+                           Text="Вход в систему"
                            FontSize="30"
                            FontWeight="SemiBold"
                            Foreground="#243B53"/>
 
-                <TextBlock Text="Введите учётные данные"
-                           Margin="0,10,0,35"
+                <TextBlock x:Name="DescriptionTextBlock"
+                           Text="Выберите режим работы"
+                           Margin="0,8,0,25"
                            FontSize="14"
                            Foreground="#627D98"/>
+
+                <!-- Выбор режима -->
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="bLoginMode"
+                            Grid.Column="0"
+                            Content="Авторизация"
+                            Height="42"
+                            Margin="0,0,6,0"
+                            Background="#2F80ED"
+                            Foreground="White"
+                            Click="bLoginMode_Click"/>
+
+                    <Button x:Name="bRegistrationMode"
+                            Grid.Column="1"
+                            Content="Регистрация"
+                            Height="42"
+                            Margin="6,0,0,0"
+                            Background="#7B61FF"
+                            Foreground="White"
+                            Click="bRegistrationMode_Click"/>
+                </Grid>
 
                 <TextBlock Text="Логин"
                            FontSize="14"
                            FontWeight="SemiBold"
                            Foreground="#334E68"/>
 
-                <TextBox x:Name="LoginTextBox"
+                <TextBox x:Name="tbLogin"
                          Height="42"
-                         VerticalContentAlignment="Center"/>
+                         Margin="0,6,0,14"
+                         Padding="10,0"
+                         VerticalContentAlignment="Center"
+                         IsEnabled="False"/>
 
                 <TextBlock Text="Пароль"
                            FontSize="14"
                            FontWeight="SemiBold"
                            Foreground="#334E68"/>
 
-                <PasswordBox x:Name="PasswordInput"
+                <PasswordBox x:Name="pbPassword"
                              Height="42"
-                             VerticalContentAlignment="Center"/>
+                             Margin="0,6,0,14"
+                             Padding="10,0"
+                             VerticalContentAlignment="Center"
+                             IsEnabled="False"/>
 
-                <CheckBox Content="Запомнить пользователя"
-                          Margin="0,0,0,24"
-                          FontSize="13"
-                          Foreground="#486581"/>
+                <TextBlock x:Name="RepeatPasswordLabel"
+                           Text="Повторите пароль"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="#334E68"/>
 
-                <Button Content="Войти"
+                <PasswordBox x:Name="pbRepeatPassword"
+                             Height="42"
+                             Margin="0,6,0,18"
+                             Padding="10,0"
+                             VerticalContentAlignment="Center"
+                             IsEnabled="False"/>
+
+                <Button x:Name="bEnter"
+                        Content="Продолжить"
                         Height="46"
-                        Background="#2F80ED"
+                        Background="#27AE60"
                         Foreground="White"
                         FontWeight="SemiBold"
-                        Click="LoginButton_Click"/>
+                        IsEnabled="False"
+                        Click="bEnter_Click"/>
 
+                <TextBlock x:Name="StatusTextBlock"
+                           Margin="0,18,0,0"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           FontSize="13"
+                           Foreground="#D64545"/>
             </StackPanel>
         </Grid>
     </Grid>
