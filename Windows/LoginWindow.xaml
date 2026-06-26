@@ -1,0 +1,112 @@
+﻿<Window x:Class="LibraryClient.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация"
+        Width="950"
+        Height="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F4F6F9">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.1*"/>
+            <ColumnDefinition Width="0.9*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="#243B53">
+
+            <Grid Margin="55">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <Border Width="90"
+                            Height="90"
+                            HorizontalAlignment="Left"
+                            Background="#FFFFFF"
+                            CornerRadius="45"
+                            Margin="0,0,0,30">
+
+                        <TextBlock Text="📚"
+                                   FontSize="44"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Text="Библиотека им. Пушкина"
+                               Foreground="White"
+                               FontSize="34"
+                               FontWeight="SemiBold"
+                               LineHeight="42"/>
+
+                    <TextBlock Margin="0,22,0,0"
+                               Width="400"
+                               HorizontalAlignment="Left"
+                               Foreground="#D9E2EC"
+                               FontSize="16"
+                               TextWrapping="Wrap"
+                               LineHeight="25"
+                               Text="Учёт библиотечного фонда, читателей, выдачи и возврата книг, бронирований и штрафов."/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="1"
+                           Foreground="#9FB3C8"
+                           FontSize="13"
+                           Text="Клиентское приложение by Voloshin"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1"
+              Margin="70">
+
+            <StackPanel VerticalAlignment="Center">
+
+                <TextBlock Text="Вход в систему"
+                           FontSize="30"
+                           FontWeight="SemiBold"
+                           Foreground="#243B53"/>
+
+                <TextBlock Text="Введите учётные данные"
+                           Margin="0,10,0,35"
+                           FontSize="14"
+                           Foreground="#627D98"/>
+
+                <TextBlock Text="Логин"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="#334E68"/>
+
+                <TextBox x:Name="LoginTextBox"
+                         Height="42"
+                         VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Пароль"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="#334E68"/>
+
+                <PasswordBox x:Name="PasswordInput"
+                             Height="42"
+                             VerticalContentAlignment="Center"/>
+
+                <CheckBox Content="Запомнить пользователя"
+                          Margin="0,0,0,24"
+                          FontSize="13"
+                          Foreground="#486581"/>
+
+                <Button Content="Войти"
+                        Height="46"
+                        Background="#2F80ED"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        Click="LoginButton_Click"/>
+
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
